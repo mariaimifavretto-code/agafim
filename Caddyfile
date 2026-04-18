@@ -1,0 +1,39 @@
+# Configurações globais
+{
+	# Desabilita o painel de admin local do Caddy para maior segurança
+	admin off
+}
+
+# Proxy para o Frontend (Astro) na porta 443 (padrão)
+localhost:443 {
+	tls /etc/caddy/ssl/cert.pem /etc/caddy/ssl/key.pem
+
+	# Melhores práticas de segurança: Headers
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		X-XSS-Protection "1; mode=block"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+
+	# Encaminha o tráfego em HTTP puro para o container do Astro
+	reverse_proxy frontend:4321
+}
+
+# Proxy para o Payload CMS na porta 3001
+localhost:3001 {
+	tls /etc/caddy/ssl/cert.pem /etc/caddy/ssl/key.pem
+
+	# Melhores práticas de segurança: Headers
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN" # SAMEORIGIN permite que o CMS use iFrames de si mesmo
+		X-XSS-Protection "1; mode=block"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+
+	# Encaminha o tráfego em HTTP puro para o container do CMS
+	reverse_proxy payload-cms:3001
+}

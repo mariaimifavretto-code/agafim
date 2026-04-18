@@ -57,6 +57,78 @@ import Layout from '../components/Layout.astro';
           <div id="posts-table" class="overflow-auto">
             <!-- Table populated by JS -->
           </div>
+
+          <section class="table-section">
+            <h2>Socios e Associados</h2>
+            <p class="table-note">Lista de membros com status de associação e status financeiro.</p>
+            <div class="overflow-auto">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Nome</th>
+                    <th>E-mail</th>
+                    <th>Município</th>
+                    <th>Cargo</th>
+                    <th>Status</th>
+                    <th>Status Financeiro</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="6" style="text-align:center; padding: 1.2rem; color: rgba(255,255,255,0.6);">Nenhum associado carregado.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="table-section">
+            <h2>Lançamentos Financeiros</h2>
+            <p class="table-note">Controle de receitas e despesas da associação.</p>
+            <div class="overflow-auto">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Data</th>
+                    <th>Tipo</th>
+                    <th>Categoria</th>
+                    <th>Descrição</th>
+                    <th>Valor</th>
+                    <th>Comprovante / Ações</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="6" style="text-align:center; padding: 1.2rem; color: rgba(255,255,255,0.6);">Nenhum lançamento registrado.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="table-section">
+            <h2>Lançamentos</h2>
+            <p class="table-note">Registros de mensalidades, contribuições e despesas da associação.</p>
+            <div class="overflow-auto">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Associado</th>
+                    <th>Mês</th>
+                    <th>Valor</th>
+                    <th>Obs</th>
+                    <th>Data</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="6" style="text-align:center; padding: 1.2rem; color: rgba(255,255,255,0.6);">Nenhum lançamento registrado.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
         </div>
 
         <!-- News Tab stub -->
