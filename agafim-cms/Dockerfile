@@ -23,7 +23,7 @@ RUN bun run build
 # 3. Estágio de Produção
 FROM oven/bun:1-alpine AS runner
 # vips é necessário em runtime para o processamento de imagens continuar funcionando
-RUN apk add --no-cache vips nodejs npm
+RUN apk add --no-cache vips
 WORKDIR /app
 
 ENV NODE_ENV=production
@@ -37,12 +37,10 @@ RUN addgroup --system --gid 1001 nodejs && \
 COPY --from=builder /app/public* ./public/
 COPY --from=builder --chown=payloadjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=payloadjs:nodejs /app/.next/static ./.next/static
-COPY --from=builder --chown=payloadjs:nodejs /app/docker-entrypoint.sh ./docker-entrypoint.sh
-
-RUN chmod +x ./docker-entrypoint.sh
 
 USER payloadjs
 
 EXPOSE 3001
 
-ENTRYPOINT ["./docker-entrypoint.sh"]
+# O Next.js standalone gera um server.js que engloba o Payload
+CMD ["bun", "server.js"]

@@ -1,31 +1,17 @@
 services:
-  caddy:
-    image: caddy:2-alpine
-    restart: unless-stopped
-    ports:
-      - "80:80"
-      - "443:443"
-      - "3001:3001"
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - ./ssl:/etc/caddy/ssl:ro
-    networks:
-      - agafim-network
-    depends_on:
-      - frontend
-      - payload-cms
-
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+    ports:
+      - "3000:4321"
     depends_on:
       - payload-cms
     environment:
       - NODE_ENV=production
       - HOST=0.0.0.0
       - PORT=4321
-      - SITE_URL=https://localhost
+      - SITE_URL=http://localhost:4321
       - PAYLOAD_URL=http://payload-cms:3001
     networks:
       - agafim-network
@@ -34,6 +20,8 @@ services:
     build:
       context: ./agafim-cms
       dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
     depends_on:
       db:
         condition: service_healthy
@@ -41,10 +29,9 @@ services:
       - backend_media:/app/public/media
     environment:
       - NODE_ENV=production
-      - HOSTNAME=0.0.0.0
       - PORT=3001
-      - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD:-uma_senha_muito_forte_123}@db:5432/${POSTGRES_DB}
-      - PAYLOAD_PUBLIC_SERVER_URL=https://localhost:3001
+      - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      - PAYLOAD_PUBLIC_SERVER_URL=http://localhost:3001
       - PAYLOAD_SECRET=${PAYLOAD_SECRET:-agafimcms_super_secret_key_2024_payload_64_chars_secure_jwt_encryption_change_in_production}
     networks:
       - agafim-network
@@ -71,6 +58,7 @@ services:
 volumes:
   backend_media:
   postgres_data:
+
 
 networks:
   agafim-network:
