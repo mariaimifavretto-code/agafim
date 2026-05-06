@@ -21,8 +21,6 @@ import { Media } from './collections/Media'
 import { Posts } from './collections/Posts'
 import { News } from './collections/News'
 import { Denuncias } from './collections/Denuncias'
-import { Eventos } from './collections/Eventos'
-import { Lancamentos } from './collections/Lancamentos'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -34,7 +32,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Posts, News, Denuncias, Eventos, Lancamentos],
+  collections: [Users, Media, Posts, News, Denuncias],
   editor: lexicalEditor({
     features: ({ defaultFeatures }) => [
       ...defaultFeatures, // Traz o básico (Bold, Italic, etc)

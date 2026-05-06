@@ -1,9 +1,8 @@
 ---
 import '../styles/global.css';
 import Navbar from './Navbar.astro';
-import Topbar from './Topbar.astro';
 
-const { title = 'AGAFIM', description = 'Associação Gaúcha dos Auditores e Fiscais Tributários Municipais' } = Astro.props;
+const { title = 'AGAFIM', description = '' } = Astro.props;
 const base = import.meta.env.BASE_URL;
 ---
 <!DOCTYPE html>
@@ -16,7 +15,6 @@ const base = import.meta.env.BASE_URL;
     <link rel="icon" href={`${base}assets/logo.png`} />
   </head>
   <body>
-    <Topbar />
     <header>
       <div class="hero">
         <div class="hero-inner">
