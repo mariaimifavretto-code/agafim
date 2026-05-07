@@ -75,6 +75,10 @@ export interface Config {
     events: Event;
     'forum-threads': ForumThread;
     'forum-messages': ForumMessage;
+    payments: Payment;
+    accounting: Accounting;
+    'legal-cases': LegalCase;
+    'filiation-requests': FiliationRequest;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -90,6 +94,10 @@ export interface Config {
     events: EventsSelect<false> | EventsSelect<true>;
     'forum-threads': ForumThreadsSelect<false> | ForumThreadsSelect<true>;
     'forum-messages': ForumMessagesSelect<false> | ForumMessagesSelect<true>;
+    payments: PaymentsSelect<false> | PaymentsSelect<true>;
+    accounting: AccountingSelect<false> | AccountingSelect<true>;
+    'legal-cases': LegalCasesSelect<false> | LegalCasesSelect<true>;
+    'filiation-requests': FiliationRequestsSelect<false> | FiliationRequestsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -328,6 +336,73 @@ export interface ForumMessage {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payments".
+ */
+export interface Payment {
+  id: number;
+  user: number | User;
+  month: string;
+  amount: number;
+  status: 'pending' | 'paid' | 'canceled';
+  receipt?: (number | null) | Media;
+  paymentDate?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "accounting".
+ */
+export interface Accounting {
+  id: number;
+  type: 'income' | 'expense';
+  category: string;
+  amount: number;
+  date: string;
+  description: string;
+  attachments?: (number | Media)[] | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-cases".
+ */
+export interface LegalCase {
+  id: number;
+  caseNumber: string;
+  municipality: string;
+  type: 'civil' | 'labor' | 'administrative' | 'other';
+  status: 'open' | 'in-progress' | 'closed';
+  description?: string | null;
+  updates?:
+    | {
+        date: string;
+        content: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "filiation-requests".
+ */
+export interface FiliationRequest {
+  id: number;
+  fullName: string;
+  cpf: string;
+  email: string;
+  municipality: string;
+  jobTitle: string;
+  phone: string;
+  status: 'pending' | 'approved' | 'rejected';
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -381,6 +456,22 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'forum-messages';
         value: number | ForumMessage;
+      } | null)
+    | ({
+        relationTo: 'payments';
+        value: number | Payment;
+      } | null)
+    | ({
+        relationTo: 'accounting';
+        value: number | Accounting;
+      } | null)
+    | ({
+        relationTo: 'legal-cases';
+        value: number | LegalCase;
+      } | null)
+    | ({
+        relationTo: 'filiation-requests';
+        value: number | FiliationRequest;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -545,6 +636,69 @@ export interface ForumMessagesSelect<T extends boolean = true> {
   author?: T;
   body?: T;
   attachments?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payments_select".
+ */
+export interface PaymentsSelect<T extends boolean = true> {
+  user?: T;
+  month?: T;
+  amount?: T;
+  status?: T;
+  receipt?: T;
+  paymentDate?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "accounting_select".
+ */
+export interface AccountingSelect<T extends boolean = true> {
+  type?: T;
+  category?: T;
+  amount?: T;
+  date?: T;
+  description?: T;
+  attachments?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-cases_select".
+ */
+export interface LegalCasesSelect<T extends boolean = true> {
+  caseNumber?: T;
+  municipality?: T;
+  type?: T;
+  status?: T;
+  description?: T;
+  updates?:
+    | T
+    | {
+        date?: T;
+        content?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "filiation-requests_select".
+ */
+export interface FiliationRequestsSelect<T extends boolean = true> {
+  fullName?: T;
+  cpf?: T;
+  email?: T;
+  municipality?: T;
+  jobTitle?: T;
+  phone?: T;
+  status?: T;
   updatedAt?: T;
   createdAt?: T;
 }

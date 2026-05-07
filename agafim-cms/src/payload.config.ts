@@ -24,6 +24,10 @@ import { Denuncias } from './collections/Denuncias'
 import { Events } from './collections/Events'
 import { ForumThreads } from './collections/ForumThreads'
 import { ForumMessages } from './collections/ForumMessages'
+import { Payments } from './collections/Payments'
+import { Accounting } from './collections/Accounting'
+import { LegalCases } from './collections/LegalCases'
+import { FiliationRequests } from './collections/FiliationRequests'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -35,7 +39,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Posts, News, Denuncias, Events, ForumThreads, ForumMessages],
+  collections: [Users, Media, Posts, News, Denuncias, Events, ForumThreads, ForumMessages, Payments, Accounting, LegalCases, FiliationRequests],
   editor: lexicalEditor({
     features: ({ defaultFeatures }) => [
       ...defaultFeatures, // Traz o básico (Bold, Italic, etc)
