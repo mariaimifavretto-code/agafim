@@ -73,6 +73,8 @@ export interface Config {
     noticias: Noticia;
     denuncias: Denuncia;
     events: Event;
+    'forum-threads': ForumThread;
+    'forum-messages': ForumMessage;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -86,6 +88,8 @@ export interface Config {
     noticias: NoticiasSelect<false> | NoticiasSelect<true>;
     denuncias: DenunciasSelect<false> | DenunciasSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
+    'forum-threads': ForumThreadsSelect<false> | ForumThreadsSelect<true>;
+    'forum-messages': ForumMessagesSelect<false> | ForumMessagesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -284,6 +288,46 @@ export interface Event {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "forum-threads".
+ */
+export interface ForumThread {
+  id: number;
+  title: string;
+  author: number | User;
+  category?: ('Geral' | 'Jurídico' | 'Assuntos Parlamentares') | null;
+  status?: ('Aberto' | 'Fechado') | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "forum-messages".
+ */
+export interface ForumMessage {
+  id: number;
+  thread: number | ForumThread;
+  author: number | User;
+  body: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  attachments?: (number | Media)[] | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -329,6 +373,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'events';
         value: number | Event;
+      } | null)
+    | ({
+        relationTo: 'forum-threads';
+        value: number | ForumThread;
+      } | null)
+    | ({
+        relationTo: 'forum-messages';
+        value: number | ForumMessage;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -469,6 +521,30 @@ export interface EventsSelect<T extends boolean = true> {
   time?: T;
   location?: T;
   description?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "forum-threads_select".
+ */
+export interface ForumThreadsSelect<T extends boolean = true> {
+  title?: T;
+  author?: T;
+  category?: T;
+  status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "forum-messages_select".
+ */
+export interface ForumMessagesSelect<T extends boolean = true> {
+  thread?: T;
+  author?: T;
+  body?: T;
+  attachments?: T;
   updatedAt?: T;
   createdAt?: T;
 }
