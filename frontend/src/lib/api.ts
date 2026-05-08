@@ -230,7 +230,14 @@ function htmlToLexical(content: string): any {
 }
 
 // Admin functions
-export async function fetchMe(): Promise<{ user: { roles: string[] } } | null> {
+export interface PayloadUser {
+  id: string;
+  email: string;
+  roles: string[];
+  // add other fields if necessary
+}
+
+export async function fetchMe(): Promise<{ user: PayloadUser } | null> {
   const token = getStoredToken();
   if (!token) return null;
   try {
