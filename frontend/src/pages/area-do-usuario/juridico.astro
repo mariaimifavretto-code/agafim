@@ -16,6 +16,7 @@ import RestrictedLayout from '../../components/RestrictedLayout.astro';
 
   <script>
     import { fetchLegalCases } from '../../lib/api';
+    import { escapeHTML } from '../../lib/utils';
 
     async function renderLegal() {
       const container = document.getElementById('legal-list');
@@ -31,11 +32,11 @@ import RestrictedLayout from '../../components/RestrictedLayout.astro';
       container.innerHTML = cases.map(c => `
         <div class="card p-6 border border-gray-700 flex flex-col h-full">
           <div class="flex justify-between items-start mb-4">
-            <h3 class="text-xl font-bold text-white">${c.municipality}</h3>
-            <span class="px-3 py-1 text-xs font-semibold rounded bg-purple-600/20 text-purple-400 border border-purple-500/30">${c.status}</span>
+            <h3 class="text-xl font-bold text-white">${escapeHTML(c.municipality)}</h3>
+            <span class="px-3 py-1 text-xs font-semibold rounded bg-purple-600/20 text-purple-400 border border-purple-500/30">${escapeHTML(c.status)}</span>
           </div>
-          <p class="text-sm font-medium text-blue-400 mb-2">${c.caseType}</p>
-          <p class="text-gray-400 text-sm flex-1">${c.description || 'Sem descrição.'}</p>
+          <p class="text-sm font-medium text-blue-400 mb-2">${escapeHTML(c.caseType)}</p>
+          <p class="text-gray-400 text-sm flex-1">${escapeHTML(c.description || 'Sem descrição.')}</p>
         </div>
       `).join('');
     }
