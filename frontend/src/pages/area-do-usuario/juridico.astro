@@ -1,0 +1,45 @@
+---
+import RestrictedLayout from '../../components/RestrictedLayout.astro';
+---
+
+<RestrictedLayout title="Acompanhamento Jurídico">
+  <div class="container page">
+    <div class="flex items-center gap-4 mb-8 mt-4">
+      <a href="/area-do-usuario" class="text-blue-400 hover:underline">&larr; Voltar</a>
+      <h1 class="text-3xl font-bold">Casos Jurídicos</h1>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="legal-list">
+      <p class="text-gray-400">Carregando casos...</p>
+    </div>
+  </div>
+
+  <script>
+    import { fetchLegalCases } from '../../lib/api';
+
+    async function renderLegal() {
+      const container = document.getElementById('legal-list');
+      const cases = await fetchLegalCases();
+
+      if (!container) return;
+
+      if (cases.length === 0) {
+        container.innerHTML = '<p class="text-gray-400">Nenhum caso jurídico registrado.</p>';
+        return;
+      }
+
+      container.innerHTML = cases.map(c => `
+        <div class="card p-6 border border-gray-700 flex flex-col h-full">
+          <div class="flex justify-between items-start mb-4">
+            <h3 class="text-xl font-bold text-white">${c.municipality}</h3>
+            <span class="px-3 py-1 text-xs font-semibold rounded bg-purple-600/20 text-purple-400 border border-purple-500/30">${c.status}</span>
+          </div>
+          <p class="text-sm font-medium text-blue-400 mb-2">${c.caseType}</p>
+          <p class="text-gray-400 text-sm flex-1">${c.description || 'Sem descrição.'}</p>
+        </div>
+      `).join('');
+    }
+
+    renderLegal();
+  </script>
+</RestrictedLayout>

@@ -384,3 +384,23 @@ export async function fetchNewsAdmin(params: { limit?: number; page?: number } =
   // Implement as needed
   return { docs: [], totalDocs: 0 };
 }
+
+export interface LegalCase {
+  id: string;
+  municipality: string;
+  caseType: string;
+  status: string;
+  description: string;
+}
+
+export async function fetchLegalCases(): Promise<LegalCase[]> {
+  const token = getStoredToken();
+  try {
+    const data = await fetchJSON(`${PAYLOAD_URL}/api/legal-cases?sort=-createdAt`, {
+      headers: { Authorization: `JWT ${token}` }
+    });
+    return data.docs || [];
+  } catch {
+    return [];
+  }
+}
