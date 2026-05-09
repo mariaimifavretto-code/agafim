@@ -1,5 +1,6 @@
 ---
 import Layout from '../../components/Layout.astro';
+import SEO from '../../components/SEO.astro';
 import { fetchNoticiaBySlug, fetchNoticias, type Noticia } from '../../lib/api';
 
 export async function getStaticPaths() {
@@ -19,7 +20,8 @@ if (!noticia) {
 }
 ---
 
-<Layout title={noticia.title} description={noticia.summary}>
+<Layout>
+  <SEO title={noticia.title} description={noticia.summary} />
   <article class="card">
     <h2>{noticia.title}</h2>
     <p class="summary">{noticia.summary}</p>
