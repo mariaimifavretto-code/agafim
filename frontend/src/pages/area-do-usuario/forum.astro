@@ -1,5 +1,6 @@
 ---
 import RestrictedLayout from '../../components/RestrictedLayout.astro';
+import ForumList from '../../components/react/ForumList';
 ---
 
 <RestrictedLayout title="Fórum">
@@ -10,40 +11,7 @@ import RestrictedLayout from '../../components/RestrictedLayout.astro';
     </div>
 
     <div class="card p-6">
-      <div id="forum-list" class="space-y-4">
-        <p class="text-gray-400">Carregando tópicos...</p>
-      </div>
+      <ForumList client:load />
     </div>
   </div>
-
-  <script>
-    import { fetchForumThreads } from '../../lib/api';
-    import { escapeHTML } from '../../lib/utils';
-
-    async function renderForum() {
-      const container = document.getElementById('forum-list');
-      const threads = await fetchForumThreads();
-
-      if (!container) return;
-
-      if (threads.length === 0) {
-        container.innerHTML = '<p class="text-gray-400">Nenhum tópico encontrado.</p>';
-        return;
-      }
-
-      container.innerHTML = threads.map(t => `
-        <div class="p-4 border border-gray-700 rounded-lg hover:bg-gray-800 transition-colors">
-          <div class="flex justify-between items-start">
-            <div>
-              <h3 class="text-lg font-bold text-blue-400">${escapeHTML(t.title)}</h3>
-              <p class="text-sm text-gray-400 mt-1">Categoria: <span class="capitalize">${escapeHTML(t.category)}</span></p>
-            </div>
-            <span class="px-2 py-1 text-xs rounded bg-gray-700">${escapeHTML(t.status)}</span>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    renderForum();
-  </script>
 </RestrictedLayout>
