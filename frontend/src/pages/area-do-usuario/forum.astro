@@ -1,0 +1,48 @@
+---
+import RestrictedLayout from '../../components/RestrictedLayout.astro';
+---
+
+<RestrictedLayout title="Fórum">
+  <div class="container page">
+    <div class="flex items-center gap-4 mb-8 mt-4">
+      <a href="/area-do-usuario" class="text-blue-400 hover:underline">&larr; Voltar</a>
+      <h1 class="text-3xl font-bold">Fórum de Debates</h1>
+    </div>
+
+    <div class="card p-6">
+      <div id="forum-list" class="space-y-4">
+        <p class="text-gray-400">Carregando tópicos...</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    import { fetchForumThreads } from '../../lib/api';
+
+    async function renderForum() {
+      const container = document.getElementById('forum-list');
+      const threads = await fetchForumThreads();
+
+      if (!container) return;
+
+      if (threads.length === 0) {
+        container.innerHTML = '<p class="text-gray-400">Nenhum tópico encontrado.</p>';
+        return;
+      }
+
+      container.innerHTML = threads.map(t => `
+        <div class="p-4 border border-gray-700 rounded-lg hover:bg-gray-800 transition-colors">
+          <div class="flex justify-between items-start">
+            <div>
+              <h3 class="text-lg font-bold text-blue-400">${t.title}</h3>
+              <p class="text-sm text-gray-400 mt-1">Categoria: <span class="capitalize">${t.category}</span></p>
+            </div>
+            <span class="px-2 py-1 text-xs rounded bg-gray-700">${t.status}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    renderForum();
+  </script>
+</RestrictedLayout>

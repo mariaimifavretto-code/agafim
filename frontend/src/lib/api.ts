@@ -49,6 +49,14 @@ export interface Denuncia {
   updatedAt: Date | string;
 }
 
+export interface ForumThread {
+  id: string;
+  title: string;
+  category: string;
+  status: string;
+  createdAt: string;
+}
+
 export async function fetchNoticias(): Promise<Noticia[]> {
   try {
     const response = await fetch(`${PAYLOAD_URL}/api/noticias?where[_status][equals]=published&sort=-createdAt&depth=2`);
@@ -131,6 +139,18 @@ export async function fetchDenuncias(): Promise<Denuncia[]> {
     return data.docs || [];
   } catch (error) {
     console.error('Error fetching denuncias:', error);
+    return [];
+  }
+}
+
+export async function fetchForumThreads(): Promise<ForumThread[]> {
+  const token = getStoredToken();
+  try {
+    const data = await fetchJSON(`${PAYLOAD_URL}/api/forum-threads?sort=-createdAt`, {
+      headers: { Authorization: `JWT ${token}` }
+    });
+    return data.docs || [];
+  } catch {
     return [];
   }
 }
