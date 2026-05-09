@@ -1,6 +1,8 @@
 import { defineConfig } from 'astro/config';
 import node from '@astrojs/node';
 
+import react from '@astrojs/react';
+
 export default defineConfig({
   site: 'https://www.agafim.org.br',
   base: '/',
@@ -8,7 +10,7 @@ export default defineConfig({
   adapter: node({
     mode: 'standalone'
   }),
-  integrations: [],
+  integrations: [react()],
   vite: {
     resolve: {
       alias: {
