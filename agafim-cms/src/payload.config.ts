@@ -15,6 +15,8 @@ import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
+import { gcsAdapter } from '@payloadcms/storage-gcs'
+import { cloudStorage } from '@payloadcms/plugin-cloud-storage'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
@@ -75,5 +77,18 @@ export default buildConfig({
     },
   }),
   sharp,
-  plugins: [],
+  plugins: [
+    cloudStorage({
+      collections: {
+        media: {
+          adapter: gcsAdapter({
+            bucket: process.env.GCS_BUCKET || '',
+            options: {
+              projectId: process.env.GCS_PROJECT_ID || '',
+            },
+          }),
+        },
+      },
+    }),
+  ],
 })
