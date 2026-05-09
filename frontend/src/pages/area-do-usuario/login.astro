@@ -1,0 +1,58 @@
+---
+import Layout from '../../components/Layout.astro';
+---
+
+<Layout title="Login" description="Login Área do Usuário">
+  <div class="container page flex items-center justify-center min-h-[60vh]">
+    <div class="card p-8 max-w-md w-full">
+      <h1 class="text-2xl font-bold mb-6 text-center">Login Associado</h1>
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="block mb-2 text-sm font-medium">E-mail</label>
+          <input id="email" type="email" required class="w-full p-3 rounded bg-gray-800 border border-gray-700 text-white focus:ring-blue-500" />
+        </div>
+        <div>
+          <label class="block mb-2 text-sm font-medium">Senha</label>
+          <input id="password" type="password" required class="w-full p-3 rounded bg-gray-800 border border-gray-700 text-white focus:ring-blue-500" />
+        </div>
+        <button type="submit" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white rounded font-medium transition-colors">
+          Entrar
+        </button>
+      </form>
+      <p id="error-msg" class="text-red-400 mt-4 text-center hidden"></p>
+    </div>
+  </div>
+
+  <script>
+    import { login, setStoredToken, fetchMe } from '../../lib/api';
+
+    const form = document.getElementById('login-form');
+    const errorMsg = document.getElementById('error-msg');
+
+    // Check if already logged in
+    fetchMe().then(res => {
+      if (res && res.user) window.location.href = '/area-do-usuario';
+    });
+
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = (document.getElementById('email') as HTMLInputElement).value;
+      const password = (document.getElementById('password') as HTMLInputElement).value;
+      
+      const res = await login({ email, password });
+      
+      if (res.error) {
+        if (errorMsg) {
+          errorMsg.textContent = res.error;
+          errorMsg.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (res.jwt) {
+        setStoredToken(res.jwt);
+        window.location.href = '/area-do-usuario';
+      }
+    });
+  </script>
+</Layout>
