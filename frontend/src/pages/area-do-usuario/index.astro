@@ -1,0 +1,46 @@
+---
+import RestrictedLayout from '../../components/RestrictedLayout.astro';
+---
+
+<RestrictedLayout title="Painel do Associado">
+  <div class="container page">
+    <div class="flex justify-between items-center mb-8 mt-4">
+      <h1 class="text-3xl font-bold">Bem-vindo, <span id="user-email">...</span></h1>
+      <button id="logout-btn" class="px-4 py-2 bg-red-600/20 text-red-400 hover:bg-red-600/40 rounded transition-colors">Sair</button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <a href="/area-do-usuario/forum" class="card hover:border-blue-500 transition-colors cursor-pointer group">
+        <h2 class="text-xl font-bold mb-2 group-hover:text-blue-400">Fórum de Debates</h2>
+        <p class="text-gray-400">Participe das discussões exclusivas para associados.</p>
+      </a>
+      <a href="/area-do-usuario/juridico" class="card hover:border-blue-500 transition-colors cursor-pointer group">
+        <h2 class="text-xl font-bold mb-2 group-hover:text-blue-400">Acompanhamento Jurídico</h2>
+        <p class="text-gray-400">Visualize o status dos processos da sua região.</p>
+      </a>
+      <a href="#" class="card opacity-50 cursor-not-allowed">
+        <h2 class="text-xl font-bold mb-2">Financeiro (Em breve)</h2>
+        <p class="text-gray-400">Histórico de mensalidades e recibos.</p>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    import { fetchMe, clearStoredToken } from '../../lib/api';
+
+    async function init() {
+      const res = await fetchMe();
+      const emailSpan = document.getElementById('user-email');
+      if (res && res.user && emailSpan) {
+        emailSpan.textContent = res.user.email;
+      }
+
+      document.getElementById('logout-btn')?.addEventListener('click', () => {
+        clearStoredToken();
+        window.location.href = '/area-do-usuario/login';
+      });
+    }
+
+    init();
+  </script>
+</RestrictedLayout>
