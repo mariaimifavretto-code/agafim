@@ -404,3 +404,70 @@ export async function fetchLegalCases(): Promise<LegalCase[]> {
     return [];
   }
 }
+
+export interface ForumMessage {
+  id: string;
+  thread: string | ForumThread;
+  author: any; // User object
+  body: any; // RichText or string depending on setup
+  createdAt: string;
+}
+
+export async function fetchForumThread(id: string): Promise<ForumThread | null> {
+  const token = getStoredToken();
+  try {
+    const data = await fetchJSON(`${PAYLOAD_URL}/api/forum-threads/${id}`, {
+      headers: { Authorization: `JWT ${token}` }
+    });
+    return data || null;
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchForumMessages(threadId: string): Promise<ForumMessage[]> {
+  const token = getStoredToken();
+  try {
+    const q = `where[thread][equals]=${encodeURIComponent(threadId)}&sort=createdAt`;
+    const data = await fetchJSON(`${PAYLOAD_URL}/api/forum-messages?${q}`, {
+      headers: { Authorization: `JWT ${token}` }
+    });
+    return data.docs || [];
+  } catch {
+    return [];
+  }
+}
+
+export async function createForumThread(title: string, category: string): Promise<ForumThread | null> {
+  const token = getStoredToken();
+  try {
+    const res = await safeFetch(`${PAYLOAD_URL}/api/forum-threads`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `JWT ${token}` },
+      body: JSON.stringify({ title, category, status: 'aberto' }),
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+export async function createForumMessage(threadId: string, bodyText: string): Promise<boolean> {
+  const token = getStoredToken();
+  try {
+    const res = await safeFetch(`${PAYLOAD_URL}/api/forum-messages`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `JWT ${token}` },
+      body: JSON.stringify({
+        thread: threadId,
+        // Send string, backend expects rich text, so we assume a simple structure or text block
+        // Assuming the backend has a rich text hook or accepts string format for 'body'
+        body: htmlToLexical(bodyText)
+      }),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
