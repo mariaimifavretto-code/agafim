@@ -1,0 +1,40 @@
+---
+import Layout from './Layout.astro';
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description } = Astro.props;
+---
+
+<Layout title={title} description={description}>
+  <div id="auth-guard" class="min-h-screen flex items-center justify-center">
+    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
+  </div>
+
+  <div id="protected-content" class="hidden">
+    <slot />
+  </div>
+
+  <script>
+    import { fetchMe } from '../lib/api';
+
+    async function checkAuth() {
+      const authGuard = document.getElementById('auth-guard');
+      const protectedContent = document.getElementById('protected-content');
+      
+      const res = await fetchMe();
+      if (!res || !res.user) {
+        window.location.href = '/area-do-usuario/login';
+        return;
+      }
+      
+      // Auth success
+      if (authGuard) authGuard.classList.add('hidden');
+      if (protectedContent) protectedContent.classList.remove('hidden');
+    }
+
+    // Run check on mount
+    checkAuth();
+  </script>
+</Layout>
