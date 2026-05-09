@@ -471,3 +471,89 @@ export async function createForumMessage(threadId: string, bodyText: string): Pr
     return false;
   }
 }
+
+export interface Payment {
+  id: string;
+  month: string;
+  amount: number;
+  receipt?: { url: string };
+}
+
+export interface Accounting {
+  id: string;
+  type: 'Income' | 'Expense';
+  category: string;
+  amount: number;
+  date: string;
+  description: string;
+}
+
+export async function uploadMedia(file: File): Promise<{ id: string } | null> {
+  const token = getStoredToken();
+  const formData = new FormData();
+  formData.append('file', file);
+  try {
+    const res = await safeFetch(`${PAYLOAD_URL}/api/media`, {
+      method: 'POST',
+      headers: { Authorization: `JWT ${token}` },
+      body: formData,
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch { return null; }
+}
+
+export async function fetchMyPayments(): Promise<Payment[]> {
+  const token = getStoredToken();
+  try {
+    const data = await fetchJSON(`${PAYLOAD_URL}/api/payments?sort=-month`, {
+      headers: { Authorization: `JWT ${token}` }
+    });
+    return data.docs || [];
+  } catch { return []; }
+}
+
+export async function fetchAccounting(): Promise<Accounting[]> {
+  const token = getStoredToken();
+  try {
+    const data = await fetchJSON(`${PAYLOAD_URL}/api/accounting?sort=-date`, {
+      headers: { Authorization: `JWT ${token}` }
+    });
+    return data.docs || [];
+  } catch { return []; }
+}
+
+export async function createAccounting(data: any): Promise<boolean> {
+  const token = getStoredToken();
+  try {
+    const res = await safeFetch(`${PAYLOAD_URL}/api/accounting`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `JWT ${token}` },
+      body: JSON.stringify(data),
+    });
+    return res.ok;
+  } catch { return false; }
+}
+
+export async function fetchPendingFiliations(): Promise<any[]> {
+  const token = getStoredToken();
+  try {
+    const data = await fetchJSON(`${PAYLOAD_URL}/api/filiation-requests?where[status][equals]=pending`, {
+      headers: { Authorization: `JWT ${token}` }
+    });
+    return data.docs || [];
+  } catch { return []; }
+}
+
+export async function approveFiliation(id: string): Promise<boolean> {
+  const token = getStoredToken();
+  try {
+    const res = await safeFetch(`${PAYLOAD_URL}/api/filiation-requests/${id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json', Authorization: `JWT ${token}` },
+      body: JSON.stringify({ status: 'approved' }),
+    });
+    return res.ok;
+  } catch { return false; }
+}
+
