@@ -1,17 +1,17 @@
 ---
 import RestrictedLayout from '../../components/RestrictedLayout.astro';
-import ForumList from '../../components/react/ForumList';
+import ForumApp from '../../components/react/ForumApp';
 ---
 
 <RestrictedLayout title="Fórum">
   <div class="container page">
     <div class="flex items-center gap-4 mb-8 mt-4">
-      <a href="/area-do-usuario" class="text-blue-400 hover:underline">&larr; Voltar</a>
+      <a href="/area-do-usuario" class="text-blue-400 hover:underline">&larr; Voltar ao Painel</a>
       <h1 class="text-3xl font-bold">Fórum de Debates</h1>
     </div>
 
     <div class="card p-6">
-      <ForumList client:load />
+      <ForumApp client:only="react" />
     </div>
   </div>
 </RestrictedLayout>
