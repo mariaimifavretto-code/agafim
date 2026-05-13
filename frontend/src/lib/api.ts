@@ -1,6 +1,21 @@
 // API helper for Payload CMS integration
 const PAYLOAD_URL = import.meta.env.PAYLOAD_PUBLIC_SERVER_URL || 'http://localhost:3001';
 
+async function safeFetch(url: string, init?: RequestInit): Promise<Response> {
+  try {
+    return await fetch(url, init);
+  } catch (error) {
+    console.error(`Fetch error for ${url}:`, error);
+    throw error;
+  }
+}
+
+async function fetchJSON(url: string, init?: RequestInit): Promise<any> {
+  const res = await safeFetch(url, init);
+  if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+  return await res.json();
+}
+
 export interface Noticia {
   id: string;
   title: string;

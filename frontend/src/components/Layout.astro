@@ -2,6 +2,8 @@
 import '../styles/global.css';
 import Navbar from './Navbar.astro';
 import Topbar from './Topbar.astro';
+import ThemeSwitcher from './ThemeSwitcher.astro';
+import { ClientRouter } from 'astro:transitions';
 
 const { title = 'AGAFIM', description = '' } = Astro.props;
 const base = import.meta.env.BASE_URL;
@@ -14,39 +16,69 @@ const base = import.meta.env.BASE_URL;
     <title>{title} | AGAFIM</title>
     <meta name="description" content={description} />
     <link rel="icon" href={`${base}assets/logo.png`} />
+    <ClientRouter />
+    <script is:inline>
+      // Persistent theme script to prevent FOUC
+      const theme = localStorage.getItem('agafim-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+    </script>
   </head>
   <body>
-    <Topbar />
+    <Topbar>
+      <div slot="right" class="hidden md:block">
+        <ThemeSwitcher />
+      </div>
+    </Topbar>
     
-    <header class="hero">
-      <div class="hero-w">
-        <img src={`${base}assets/logo.png`} alt="AGAFIM" class="hero-logo" onclick={`location.href='${base}'`} style="cursor:pointer" />
-        <div class="hero-text">
-              <h1>Associação Gaúcha dos Auditores e Fiscais Tributários Municipais</h1>
-              <p>Fundada em 02 de agosto de 2016 · Porto Alegre - RS</p>
-              <p class="hero-tagline">Defesa de direitos, fortalecimento da carreira e integração dos associados</p>
-            </div>
+    <header class="border-b border-white/10 py-6 bg-black/20 backdrop-blur-sm">
+      <div class="container flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-4 cursor-pointer" onclick={`location.href='${base}'`}>
+          <img src={`${base}assets/logo.png`} alt="AGAFIM" class="w-16 h-16 md:w-20 md:h-20" />
+          <div class="flex flex-col">
+            <span class="font-serif text-xl md:text-2xl font-black tracking-tight text-primary uppercase leading-tight">AGAFIM</span>
+            <span class="text-xs md:text-sm font-medium opacity-80 max-w-[400px]">Associação Gaúcha dos Auditores e Fiscais Tributários Municipais</span>
           </div>
         </div>
+        <div class="md:hidden">
+          <ThemeSwitcher />
+        </div>
       </div>
-      <Navbar current={Astro.url.pathname} />
     </header>
 
-    <main class="container" id="content">
+    <Navbar current={Astro.url.pathname} />
+
+    <main id="content" class="container py-8 animate-fade-in">
       <slot />
     </main>
 
-    <footer>
-      <div class="container">
-        <p>&copy; {new Date().getFullYear()} <strong>AGAFIM</strong>. Todos os direitos reservados.</p>
-        <p style="margin-top: 0.5rem; opacity: 0.95;">
-          CNPJ: 29.185.884/0001-88 · Rua das Andradas, 904, sala 301 · Centro Histórico · Porto Alegre - RS · CEP 90020-006 · Brasil
-        </p>
-        <p style="margin-top: 0.25rem; opacity: 0.85;">
-          <a href="mailto:contato@agafim.org.br">contato@agafim.org.br</a>
-        </p>
+    <footer class="mt-auto border-t border-white/10 py-12 bg-black/40">
+      <div class="container text-center md:text-left">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div>
+            <p class="font-serif font-black text-2xl text-primary mb-2">AGAFIM</p>
+            <p class="text-sm opacity-70">Defesa de direitos e fortalecimento da carreira dos auditores municipais gaúchos.</p>
+          </div>
+          <div class="text-sm opacity-60">
+            <p>CNPJ: 29.185.884/0001-88</p>
+            <p>Rua das Andradas, 904, sala 301 · Centro Histórico · Porto Alegre - RS</p>
+            <p class="mt-4"><a href="mailto:contato@agafim.org.br" class="hover:text-primary transition-colors underline decoration-primary/30">contato@agafim.org.br</a></p>
+          </div>
+        </div>
+        <div class="mt-12 pt-8 border-t border-white/5 text-xs opacity-40">
+          <p>&copy; {new Date().getFullYear()} AGAFIM. Todos os direitos reservados.</p>
+        </div>
       </div>
     </footer>
   </body>
 </html>
 
+<style is:global>
+  [data-theme="light"] header {
+    background-color: white;
+    border-color: #e2e8f0;
+  }
+  [data-theme="light"] footer {
+    background-color: #f1f5f9;
+    border-color: #e2e8f0;
+  }
+</style>
