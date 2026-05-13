@@ -1,36 +1,72 @@
 ---
 import Layout from '../components/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
 const base = import.meta.env.BASE_URL;
 ---
 <Layout title="Home" description="Site oficial da AGAFIM - Associação Gaúcha dos Auditores e Fiscais Tributários Municipais">
-  <div class="container page">
-    <header class="hero" aria-hidden="false">
-      <div class="hero-inner">
-        <div class="hero-brand">
-          <h1>Bem-vindo à AGAFIM</h1>
+  <PageHeader 
+    title="Bem-vindo à AGAFIM" 
+    subtitle="Representamos e valorizamos os Auditores e Fiscais Tributários Municipais do Rio Grande do Sul desde 2016."
+  />
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <div class="lg:col-span-2 space-y-8">
+      <section class="card bg-primary/5 border-primary/10 overflow-hidden relative group">
+        <div class="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
+          <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V12H9v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z"/></svg>
         </div>
+        <h2 class="text-2xl font-bold text-primary mb-4">Nossa Missão</h2>
+        <p class="text-lg opacity-80 leading-relaxed">
+          Atuar na defesa dos direitos, no fortalecimento da carreira e na integração dos associados, buscando a excelência na administração tributária municipal e a justiça fiscal para a sociedade.
+        </p>
+      </section>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <a href={`${base}noticias`} class="card hover:border-secondary/50 transition-all group">
+          <div class="w-12 h-12 bg-secondary/10 rounded-xl flex items-center justify-center mb-4 text-secondary group-hover:scale-110 transition-transform">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="M4 10h16"/><path d="M8 14h8"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Notícias</h3>
+          <p class="text-sm opacity-60">Acompanhe as últimas novidades e ações da associação.</p>
+        </a>
+
+        <a href={`${base}filiacao`} class="card hover:border-primary/50 transition-all group">
+          <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4 text-primary group-hover:scale-110 transition-transform">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Filiação</h3>
+          <p class="text-sm opacity-60">Saiba como se tornar um associado e fortalecer nossa categoria.</p>
+        </a>
       </div>
-    </header>
+    </div>
 
-    <main class="card content">
-      <p class="lead">
-        Representamos a categoria no Rio Grande do Sul. Notícias, publicações, informações e canais de contato.
-      </p>
-
-      <div class="roles-grid">
-        <a class="role-card" href={`${base}noticias`} style="text-decoration: none;">
-          Notícias
-        </a>
-        <a class="role-card" href={`${base}estatuto`} style="text-decoration: none;">
-          Estatuto
-        </a>
-        <a class="role-card" href={`${base}denuncias`} style="text-decoration: none;">
-          Denúncias
-        </a>
-        <a class="role-card" href={`${base}area-do-usuario`} style="text-decoration: none;">
+    <aside class="space-y-6">
+      <div class="card border-accent/20 bg-accent/5">
+        <h3 class="text-lg font-bold text-accent flex items-center gap-2 mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           Área do Usuário
-        </a>
+        </h3>
+        <p class="text-sm opacity-70 mb-6">Acesso exclusivo para associados. Consulte seu financeiro, jurídico e participe do fórum.</p>
+        <a href={`${base}area-do-usuario`} class="btn btn-primary w-full shadow-lg shadow-primary/20">Acessar Sistema</a>
       </div>
-    </main>
+
+      <div class="card">
+        <h3 class="text-lg font-bold mb-4 italic text-secondary">Agafim em números</h3>
+        <ul class="space-y-4">
+          <li class="flex justify-between items-center border-b border-white/5 pb-2">
+            <span class="opacity-60 text-sm">Fundação</span>
+            <span class="font-bold">2016</span>
+          </li>
+          <li class="flex justify-between items-center border-b border-white/5 pb-2">
+            <span class="opacity-60 text-sm">Cidade Sede</span>
+            <span class="font-bold">Porto Alegre</span>
+          </li>
+          <li class="flex justify-between items-center">
+            <span class="opacity-60 text-sm">Abrangência</span>
+            <span class="font-bold text-primary">Estadual (RS)</span>
+          </li>
+        </ul>
+      </div>
+    </aside>
   </div>
 </Layout>

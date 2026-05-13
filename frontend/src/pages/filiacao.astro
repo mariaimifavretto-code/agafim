@@ -1,39 +1,61 @@
 ---
 import Layout from '../components/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
 const base = import.meta.env.BASE_URL;
 ---
 <Layout title="Filiação" description="Informações sobre como se filiar à AGAFIM.">
-  <div class="container page">
-    <header class="hero" aria-hidden="false">
-      <div class="hero-inner">
-        <div class="hero-brand">
-          <h1>Filiação</h1>
-          <p class="text-muted hero-tagline">Informações sobre como se filiar à AGAFIM.</p>
+  <PageHeader 
+    title="Filiação" 
+    subtitle="Junte-se à AGAFIM e participe ativamente da valorização da nossa carreira."
+  />
+
+  <div class="max-w-4xl mx-auto space-y-12">
+    <section class="card">
+      <h2 class="text-2xl font-bold mb-6 text-primary">Por que se filiar?</h2>
+      <p class="text-lg opacity-80 leading-relaxed mb-8">
+        A AGAFIM é o elo de união dos Auditores e Fiscais Tributários Municipais do Rio Grande do Sul. Ao se filiar, você fortalece nossa voz nas negociações coletivas, tem acesso a assessoria jurídica especializada e participa de uma rede de troca de conhecimentos técnicos.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-4 bg-white/5 rounded-lg border-l-4 border-secondary">
+          <h4 class="font-bold mb-2">Defesa Institucional</h4>
+          <p class="text-sm opacity-60">Representação perante órgãos públicos e defesa de prerrogativas.</p>
+        </div>
+        <div class="p-4 bg-white/5 rounded-lg border-l-4 border-primary">
+          <h4 class="font-bold mb-2">Networking Técnico</h4>
+          <p class="text-sm opacity-60">Fórum exclusivo e eventos de capacitação profissional.</p>
         </div>
       </div>
-    </header>
+    </section>
 
-    <main class="card content">
-      <p class="lead">
-        A AGAFIM é uma associação voltada para Auditores e Fiscais Tributários Municipais do Rio Grande do Sul, aspirando à defesa de seus interesses profissionais e à promoção de iniciativas que valorizem a carreira.
-      </p>
+    <section class="space-y-6">
+      <h3 class="text-2xl font-bold text-center">Como se filiar</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+        <div class="text-center space-y-4">
+          <div class="w-12 h-12 bg-primary text-black rounded-full flex items-center justify-center font-black text-xl mx-auto">1</div>
+          <h4 class="font-bold">Cadastro</h4>
+          <p class="text-sm opacity-60">Entre em contato via e-mail ou pela Área do Usuário para solicitar seu acesso.</p>
+        </div>
+        <div class="text-center space-y-4">
+          <div class="w-12 h-12 bg-primary text-black rounded-full flex items-center justify-center font-black text-xl mx-auto">2</div>
+          <h4 class="font-bold">Documentação</h4>
+          <p class="text-sm opacity-60">Envie o comprovante de exercício e identificação funcional.</p>
+        </div>
+        <div class="text-center space-y-4">
+          <div class="w-12 h-12 bg-primary text-black rounded-full flex items-center justify-center font-black text-xl mx-auto">3</div>
+          <h4 class="font-bold">Aprovação</h4>
+          <p class="text-sm opacity-60">Após análise da diretoria, você receberá a confirmação em até 30 dias.</p>
+        </div>
+      </div>
+    </section>
 
-      <h3>Quem pode se filiar?</h3>
-      <p>
-        Podem se filiar à AGAFIM os Auditores e Fiscais Tributários Municipais, ativos ou inativos, lotados em municípios do Estado do Rio Grande do Sul.
-      </p>
-
-      <h3>Como se filiar</h3>
-      <ol class="checks">
-        <li>Preencha o formulário de filiação disponível em nosso site ou entre em contato pelo e-mail.</li>
-        <li>Envie a documentação exigida (comprovante de exercício, identificação funcional, etc.).</li>
-        <li>A Diretoria analisará sua documentação e confirmará a inscrição em até 30 dias.</li>
-      </ol>
-
-      <p>
-        Para começar o processo de filiação, entre em contato conosco pela página de <a href={`${base}contato`}>Contato</a> ou
-        pela <a href={`${base}area-do-usuario`}>Área do Usuário</a> (acesso restrito a associados e membros).
-      </p>
-    </main>
+    <div class="bg-primary/10 p-8 rounded-2xl text-center border border-primary/20">
+      <h3 class="text-xl font-bold mb-4">Pronto para começar?</h3>
+      <p class="opacity-70 mb-6 max-w-md mx-auto">Inicie seu processo de filiação agora mesmo através dos nossos canais oficiais.</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href={`${base}contato`} class="btn btn-primary">Falar com Suporte</a>
+        <a href={`${base}area-do-usuario`} class="btn bg-white/10 hover:bg-white/20 text-white">Área do Associado</a>
+      </div>
+    </div>
   </div>
 </Layout>

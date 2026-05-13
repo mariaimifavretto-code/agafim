@@ -1,5 +1,17 @@
 ---
 import RestrictedLayout from '../../components/RestrictedLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import ContabilidadeAdmin from '../../components/react/ContabilidadeAdmin';
 ---
-<RestrictedLayout title="Contabilidade"><ContabilidadeAdmin client:load /></RestrictedLayout>
+<RestrictedLayout title="Contabilidade">
+  <div class="flex items-center gap-4 mb-2">
+    <a href="/area-do-usuario" class="text-primary hover:underline font-bold">&larr; Voltar</a>
+  </div>
+
+  <PageHeader 
+    title="Contabilidade" 
+    subtitle="Gestão contábil e administrativa."
+  />
+
+  <ContabilidadeAdmin client:load />
+</RestrictedLayout>

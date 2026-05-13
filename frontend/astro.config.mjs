@@ -1,17 +1,20 @@
 import { defineConfig } from 'astro/config';
-import node from '@astrojs/node';
 
 import react from '@astrojs/react';
+import node from '@astrojs/node';
+import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://www.agafim.org.br',
+  site: 'https://localhost:4321',
+  //site: 'https://www.agafim.org.br',
   base: '/',
   output: 'server',
   adapter: node({
-    mode: 'standalone'
+    mode: 'standalone',
   }),
   integrations: [react()],
   vite: {
+    plugins: [tailwindcss()],
     resolve: {
       alias: {
         '@lib': '/src/lib',

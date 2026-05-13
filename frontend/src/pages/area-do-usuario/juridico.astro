@@ -1,15 +1,18 @@
 ---
 import RestrictedLayout from '../../components/RestrictedLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import LegalCaseList from '../../components/react/LegalCaseList';
 ---
 
 <RestrictedLayout title="Acompanhamento Jurídico">
-  <div class="container page">
-    <div class="flex items-center gap-4 mb-8 mt-4">
-      <a href="/area-do-usuario" class="text-blue-400 hover:underline">&larr; Voltar</a>
-      <h1 class="text-3xl font-bold">Casos Jurídicos</h1>
-    </div>
-
-    <LegalCaseList client:load />
+  <div class="flex items-center gap-4 mb-2">
+    <a href="/area-do-usuario" class="text-primary hover:underline font-bold">&larr; Voltar</a>
   </div>
+
+  <PageHeader 
+    title="Acompanhamento Jurídico" 
+    subtitle="Visualize o status dos processos da sua região."
+  />
+
+  <LegalCaseList client:load />
 </RestrictedLayout>

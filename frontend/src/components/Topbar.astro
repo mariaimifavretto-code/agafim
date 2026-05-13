@@ -1,25 +1,30 @@
 ---
-// Topbar component - Injected to restore previous state
+// src/components/Topbar.astro
 ---
 
-<div class="topbar">
-  AGAFIM · CNPJ 29.185.884/0001-88 · Porto Alegre - RS · <a href="mailto:contato@agafim.org.br">contato@agafim.org.br</a>
+<div class="topbar bg-black/40 border-b border-white/5 py-2 text-[10px] md:text-xs uppercase tracking-widest font-bold">
+  <div class="container flex justify-between items-center">
+    <div class="flex gap-4 items-center opacity-60">
+      <span>CNPJ 29.185.884/0001-88</span>
+      <span class="hidden sm:inline">·</span>
+      <span class="hidden sm:inline text-secondary">Porto Alegre - RS</span>
+    </div>
+    <div class="flex items-center gap-6">
+      <a href="mailto:contato@agafim.org.br" class="text-text-main/60 hover:text-primary transition-colors flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <span class="hidden md:inline">contato@agafim.org.br</span>
+      </a>
+      <slot name="right" />
+    </div>
+  </div>
 </div>
 
 <style>
-  .topbar {
-    background-color: var(--primary);
+  [data-theme="light"] .topbar {
+    background-color: #021b12;
     color: white;
-    text-align: center;
-    padding: 0.5rem;
-    font-size: 0.875rem;
-    font-weight: 500;
   }
-  .topbar a {
-    color: white;
-    text-decoration: underline;
-  }
-  .topbar a:hover {
-    color: var(--accent);
+  [data-theme="light"] .topbar a {
+    color: rgba(255, 255, 255, 0.7);
   }
 </style>

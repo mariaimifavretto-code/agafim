@@ -1,25 +1,31 @@
 ---
 import Layout from '../../components/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 ---
 
 <Layout title="Login" description="Login Área do Usuário">
-  <div class="container page flex items-center justify-center min-h-[60vh]">
-    <div class="card p-8 max-w-md w-full">
-      <h1 class="text-2xl font-bold mb-6 text-center">Login Associado</h1>
-      <form id="login-form" class="space-y-4">
+  <div class="flex flex-col items-center justify-center min-h-[60vh] py-12">
+    <PageHeader 
+      title="Acesso Restrito" 
+      subtitle="Identifique-se para acessar o painel do associado."
+    />
+
+    <div class="card p-8 max-w-md w-full mt-4">
+      <h2 class="text-2xl font-bold mb-6 text-center text-primary">Login</h2>
+      <form id="login-form" class="space-y-6">
         <div>
-          <label class="block mb-2 text-sm font-medium">E-mail</label>
-          <input id="email" type="email" required class="w-full p-3 rounded bg-gray-800 border border-gray-700 text-white focus:ring-blue-500" />
+          <label class="block mb-2 text-sm font-medium opacity-60">E-mail</label>
+          <input id="email" type="email" required class="w-full p-3 rounded-lg bg-black/20 border border-white/10 text-white focus:border-primary outline-none transition-colors" />
         </div>
         <div>
-          <label class="block mb-2 text-sm font-medium">Senha</label>
-          <input id="password" type="password" required class="w-full p-3 rounded bg-gray-800 border border-gray-700 text-white focus:ring-blue-500" />
+          <label class="block mb-2 text-sm font-medium opacity-60">Senha</label>
+          <input id="password" type="password" required class="w-full p-3 rounded-lg bg-black/20 border border-white/10 text-white focus:border-primary outline-none transition-colors" />
         </div>
-        <button type="submit" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white rounded font-medium transition-colors">
+        <button type="submit" class="btn-primary w-full py-3 text-lg font-bold">
           Entrar
         </button>
       </form>
-      <p id="error-msg" class="text-red-400 mt-4 text-center hidden"></p>
+      <p id="error-msg" class="text-red-400 mt-6 text-center hidden p-3 rounded bg-red-400/10 border border-red-400/20"></p>
     </div>
   </div>
 

@@ -1,5 +1,6 @@
 ---
 import Layout from '../components/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
 import { fetchNoticias, type Noticia } from '../lib/api';
 
 const noticias: Noticia[] = await fetchNoticias();
@@ -7,38 +8,37 @@ const base = import.meta.env.BASE_URL;
 ---
 
 <Layout title="Notícias" description="Fique por dentro das últimas notícias e comunicados da AGAFIM.">
-  <div class="container page">
-    <header class="hero" aria-hidden="false">
-      <div class="hero-inner">
-        <div class="hero-brand">
-          <h1>Notícias</h1>
-          <p class="text-muted hero-tagline">Últimas notícias e comunicados da AGAFIM.</p>
-        </div>
+  <PageHeader 
+    title="Notícias" 
+    subtitle="Fique por dentro das últimas notícias e comunicados da AGAFIM."
+  />
+
+  <section class="max-w-6xl mx-auto">
+    <p class="text-lg opacity-80 mb-8">
+      Acompanhe os comunicados oficiais, novidades e posicionamentos da AGAFIM.
+    </p>
+
+    {noticias.length > 0 ? (
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {noticias.map((noticia) => (
+          <a class="card group hover:border-primary/50 transition-all flex flex-col" href={`${base}noticias/${noticia.slug}`} key={noticia.id}>
+            <h3 class="text-xl font-bold mb-2 group-hover:text-primary transition-colors leading-snug">{noticia.title}</h3>
+            <p class="text-sm opacity-50 mb-4 font-medium">
+              {noticia.publishedAt ? new Date(noticia.publishedAt).toLocaleDateString('pt-BR') : ''}
+            </p>
+            {noticia.summary && <p class="opacity-80 line-clamp-3 text-sm leading-relaxed">{noticia.summary}</p>}
+            <div class="mt-auto pt-6 text-primary text-sm font-bold flex items-center group-hover:translate-x-1 transition-transform">
+              Ler mais <span class="ml-2">→</span>
+            </div>
+          </a>
+        ))}
       </div>
-    </header>
-
-    <main class="card content">
-      <p class="lead">
-        Acompanhe os comunicados oficiais, novidades e posicionamentos da AGAFIM.
-      </p>
-
-      {noticias.length > 0 ? (
-        <div style="display: grid; gap: 1.5rem; margin-top: 2rem;">
-          {noticias.map((noticia) => (
-            <a class="card" href={`${base}noticias/${noticia.slug}`} style="text-decoration: none; display: block;" key={noticia.id}>
-              <h3>{noticia.title}</h3>
-              <p class="small text-muted">
-                {noticia.publishedAt ? new Date(noticia.publishedAt).toLocaleDateString('pt-BR') : ''}
-              </p>
-              {noticia.summary && <p>{noticia.summary}</p>}
-            </a>
-          ))}
-        </div>
-      ) : (
-        <p class="lead text-muted">
-          Nenhuma notícia disponível no momento. As notícias serão exibidas aqui quando publicadas no Payload CMS.
+    ) : (
+      <div class="card text-center py-12">
+        <p class="text-xl opacity-50">
+          Nenhuma notícia disponível no momento.
         </p>
-      )}
-    </main>
-  </div>
+      </div>
+    )}
+  </section>
 </Layout>

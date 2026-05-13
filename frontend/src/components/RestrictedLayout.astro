@@ -8,8 +8,12 @@ const { title, description } = Astro.props;
 ---
 
 <Layout title={title} description={description}>
-  <div id="auth-guard" class="min-h-screen flex items-center justify-center">
-    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
+  <div id="auth-guard" class="py-20 flex flex-col items-center justify-center animate-fade-in">
+    <div class="relative w-16 h-16">
+      <div class="absolute inset-0 rounded-full border-4 border-primary/20"></div>
+      <div class="absolute inset-0 rounded-full border-4 border-primary border-t-transparent animate-spin"></div>
+    </div>
+    <p class="mt-6 text-sm font-bold tracking-widest uppercase opacity-40">Verificando Credenciais...</p>
   </div>
 
   <div id="protected-content" class="hidden">
@@ -23,18 +27,25 @@ const { title, description } = Astro.props;
       const authGuard = document.getElementById('auth-guard');
       const protectedContent = document.getElementById('protected-content');
       
-      const res = await fetchMe();
-      if (!res || !res.user) {
+      try {
+        const res = await fetchMe();
+        if (!res || !res.user) {
+          window.location.href = '/area-do-usuario/login';
+          return;
+        }
+        
+        // Auth success
+        if (authGuard) authGuard.classList.add('hidden');
+        if (protectedContent) protectedContent.classList.remove('hidden');
+      } catch (err) {
         window.location.href = '/area-do-usuario/login';
-        return;
       }
-      
-      // Auth success
-      if (authGuard) authGuard.classList.add('hidden');
-      if (protectedContent) protectedContent.classList.remove('hidden');
     }
 
     // Run check on mount
     checkAuth();
+    
+    // Support Astro view transitions
+    document.addEventListener('astro:page-load', checkAuth);
   </script>
 </Layout>

@@ -1,8 +1,18 @@
 ---
 import RestrictedLayout from '../../components/RestrictedLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import FinanceiroAssociado from '../../components/react/FinanceiroAssociado';
 ---
 
 <RestrictedLayout title="Financeiro">
-  <div class="container page"><FinanceiroAssociado client:load /></div>
+  <div class="flex items-center gap-4 mb-2">
+    <a href="/area-do-usuario" class="text-primary hover:underline font-bold">&larr; Voltar</a>
+  </div>
+  
+  <PageHeader 
+    title="Financeiro" 
+    subtitle="Gestão de mensalidades e pagamentos."
+  />
+
+  <FinanceiroAssociado client:load />
 </RestrictedLayout>
