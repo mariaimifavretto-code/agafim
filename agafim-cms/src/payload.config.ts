@@ -17,23 +17,25 @@ import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 import { gcsStorage } from '@payloadcms/storage-gcs'
 
-import { Users } from './collections/Users'
-import { Media } from './collections/Media'
-import { Posts } from './collections/Posts'
-import { News } from './collections/News'
-import { Denuncias } from './collections/Denuncias'
-import { Events } from './collections/Events'
-import { ForumThreads } from './collections/ForumThreads'
-import { ForumMessages } from './collections/ForumMessages'
-import { Payments } from './collections/Payments'
-import { Accounting } from './collections/Accounting'
-import { LegalCases } from './collections/LegalCases'
-import { FiliationRequests } from './collections/FiliationRequests'
+import { Users } from './collections/Users.ts'
+import { Media } from './collections/Media.ts'
+import { Posts } from './collections/Posts.ts'
+import { News } from './collections/News.ts'
+import { Denuncias } from './collections/Denuncias.ts'
+import { Events } from './collections/Events.ts'
+import { ForumThreads } from './collections/ForumThreads.ts'
+import { ForumMessages } from './collections/ForumMessages.ts'
+import { Payments } from './collections/Payments.ts'
+import { Accounting } from './collections/Accounting.ts'
+import { LegalCases } from './collections/LegalCases.ts'
+import { FiliationRequests } from './collections/FiliationRequests.ts'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 export default buildConfig({
+  cors: [ process.env.SITE_URL ?? '' ],
+  csrf: [ process.env.SITE_URL ?? '' ],
   admin: {
     user: Users.slug,
     importMap: {

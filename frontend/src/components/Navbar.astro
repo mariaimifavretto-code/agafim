@@ -4,16 +4,20 @@ const base = import.meta.env.BASE_URL;
 
 const navItems = [
   { href: `${base}`, label: 'Home', icon: 'home' },
-  { href: `${base}sobre`, label: 'Sobre', icon: 'info' },
-  { href: `${base}estatuto`, label: 'Estatuto', icon: 'paper' },
-  { href: `${base}filiacao`, label: 'Filiação', icon: 'users' },
-  { href: `${base}diretoria`, label: 'Diretoria', icon: 'award' },
-  { href: `${base}noticias`, label: 'Notícias', icon: 'newspaper' },
-  { href: `${base}assuntos-juridicos`, label: 'Jurídico', icon: 'gavel' },
-  { href: `${base}assuntos-parlamentares`, label: 'Parlamentar', icon: 'parliament' },
+  { type: 'group', label: 'A AGAFIM', icon: 'info', items: [
+      { href: `${base}sobre`, label: 'Sobre', icon: 'info' },
+      { href: `${base}diretoria`, label: 'Diretoria', icon: 'award' },
+      { href: `${base}estatuto`, label: 'Estatuto', icon: 'paper' },
+  ]},
+  { type: 'group', label: 'Atuação', icon: 'gavel', items: [
+      { href: `${base}assuntos-juridicos`, label: 'Jurídico', icon: 'gavel' },
+      { href: `${base}assuntos-parlamentares`, label: 'Parlamentar', icon: 'parliament' },
+      { href: `${base}denuncias`, label: 'Denúncias', icon: 'alert' },
+  ]},
+  { href: `${base}noticias`, label: 'Imprensa', icon: 'newspaper' },
   { href: `${base}contato`, label: 'Contato', icon: 'mail' },
-  { href: `${base}denuncias`, label: 'Denúncias', icon: 'alert' },
-  { href: `${base}area-do-usuario`, label: 'Membros', icon: 'lock' },
+  { type: 'action', href: `${base}filiacao`, label: 'Filiação' },
+  { type: 'action', href: `${base}area-do-usuario`, label: 'Membros' },
 ];
 
 const icons = {
@@ -41,24 +45,51 @@ const isActive = (href) => {
 };
 ---
 
-<nav class="sticky top-0 z-30 bg-bg-main/80 backdrop-blur-md border-b border-white/5 shadow-2xl">
-  <div class="container py-2 flex items-center justify-between overflow-x-auto no-scrollbar">
+<nav class="sticky top-0 z-[60] bg-bg-main/80 backdrop-blur-md border-b border-white/5 shadow-2xl">
+  <div class="container py-2 flex items-center justify-between overflow-visible no-scrollbar">
     <ul class="flex items-center gap-1 list-none p-0 m-0">
       {navItems.map((item) => (
-        <li>
-          <a 
-            href={item.href} 
-            class={`
-              flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-bold transition-all whitespace-nowrap
-              ${isActive(item.href) 
-                ? 'bg-primary/10 text-primary border border-primary/20 shadow-[0_0_15px_rgba(74,222,128,0.1)]' 
-                : 'text-text-main/60 hover:text-text-main hover:bg-white/5'}
-            `}
-          >
-            <span class={`flex items-center justify-center w-6 h-6 rounded-md ${isActive(item.href) ? 'bg-primary/10' : 'bg-white/5'}`} set:html={icons[item.icon]} />
-            <span>{item.label}</span>
-          </a>
-        </li>
+        item.type === 'group' ? (
+          <li class="relative">
+            <details class="group">
+              <summary class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-bold cursor-pointer text-text-main/60 hover:text-text-main hover:bg-white/5 list-none [&::-webkit-details-marker]:hidden">
+                {item.label}
+                <svg class="w-3 h-3 ml-1 opacity-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </summary>
+              <ul class="absolute top-full left-0 bg-bg-main/80 backdrop-blur-md border border-white/10 rounded-lg p-2 mt-1 shadow-2xl z-[100] min-w-[150px]">
+                {item.items.map((sub) => (
+                  <li>
+                    <a href={sub.href} class="flex items-center gap-2 px-3 py-2 text-sm text-text-main/70 hover:text-text-main hover:bg-white/5 rounded-md whitespace-nowrap">
+                      <span class="w-4 h-4" set:html={icons[sub.icon]} />
+                      {sub.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </li>
+        ) : item.type === 'action' ? (
+          <li>
+            <a href={item.href} class={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold transition-all ${item.label === 'Membros' ? 'bg-primary !text-black hover:bg-primary/90' : 'bg-white/5 hover:bg-white/10 text-text-main'}`}>
+              {item.label}
+            </a>
+          </li>
+        ) : (
+          <li>
+            <a 
+              href={item.href} 
+              class={`
+                flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-bold transition-all whitespace-nowrap
+                ${isActive(item.href) 
+                  ? 'bg-primary/10 text-primary border border-primary/20 shadow-[0_0_15px_rgba(74,222,128,0.1)]' 
+                  : 'text-text-main/60 hover:text-text-main hover:bg-white/5'}
+              `}
+            >
+              <span class={`flex items-center justify-center w-6 h-6 rounded-md ${isActive(item.href) ? 'bg-primary/10' : 'bg-white/5'}`} set:html={icons[item.icon]} />
+              <span>{item.label}</span>
+            </a>
+          </li>
+        )
       ))}
     </ul>
   </div>

@@ -1,0 +1,59 @@
+---
+// src/components/ThemeSwitcher.astro
+---
+
+<div class="theme-switcher flex gap-2 items-center bg-white/5 p-1 rounded-full border border-white/10">
+  <button 
+    data-set-theme="dark" 
+    class="theme-btn p-2 rounded-full transition-all hover:bg-white/10 active:scale-95"
+    title="Dark Institutional"
+  >
+    <div class="w-4 h-4 rounded-full bg-[#021b12] border border-white/20"></div>
+  </button>
+  <button 
+    data-set-theme="light" 
+    class="theme-btn p-2 rounded-full transition-all hover:bg-black/5 active:scale-95"
+    title="Light Corporate"
+  >
+    <div class="w-4 h-4 rounded-full bg-[#ffffff] border border-black/20"></div>
+  </button>
+  <button 
+    data-set-theme="glass" 
+    class="theme-btn p-2 rounded-full transition-all hover:bg-white/10 active:scale-95"
+    title="Hybrid Glass"
+  >
+    <div class="w-4 h-4 rounded-full bg-gradient-to-br from-[#042d1f] to-[#0d4f2e] border border-white/20"></div>
+  </button>
+</div>
+
+<script>
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('agafim-theme', theme);
+  }
+
+  // Init theme from localStorage
+  const savedTheme = localStorage.getItem('agafim-theme') || 'dark';
+  applyTheme(savedTheme);
+
+  // Setup click listeners
+  document.querySelectorAll('[data-set-theme]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const theme = btn.getAttribute('data-set-theme');
+      applyTheme(theme);
+    });
+  });
+
+  // Re-run on view transitions if using them
+  document.addEventListener('astro:after-swap', () => {
+    const theme = localStorage.getItem('agafim-theme') || 'dark';
+    applyTheme(theme);
+  });
+</script>
+
+<style>
+  [data-theme="light"] .theme-switcher {
+    background-color: rgba(0, 0, 0, 0.05);
+    border-color: rgba(0, 0, 0, 0.1);
+  }
+</style>

@@ -36,7 +36,7 @@ export default function ForumList() {
         </div>
         <Link 
           to="/new" 
-          className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-primary text-black font-bold rounded-full hover:scale-105 active:scale-95 transition-all shadow-lg shadow-primary/20"
+          className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-primary !text-black font-bold rounded-full hover:scale-105 active:scale-95 transition-all shadow-lg shadow-primary/20"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
           Criar Novo Tópico

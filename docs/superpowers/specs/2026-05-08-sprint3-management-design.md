@@ -1,40 +1,38 @@
 # Design Doc: Sprint 3 - Financial & Management (Astro Frontend)
 
 ## Context
+
 Implementing the Financial and Management features (Sprint 3) entirely within the Astro frontend. The target audience is two-fold:
+
 1. **Associado (Regular User):** Needs to see their personal payment history and upload receipts.
 2. **Diretoria/Presidente (Admin):** Needs a dashboard to see overall Accounting (Income/Expense), and a workflow to approve/reject Filiation Requests.
 
 ## Architecture & Routing
-Using the established React SPA pattern with HashRouter for complex views, or dedicated Astro pages with React islands depending on component size. Given we already have the `RestrictedLayout.astro`, we will add new SSG pages wrapping React applications.
+
+Using Astro SSR pages. The `RestrictedLayout.astro` uses server-side middleware for session validation. Data is fetched on the server in `.astro` files and passed to React components as props for high-performance initial render, or fetched on the client for highly interactive lists.
 
 ### 1. Extrato de Pagamentos (Associado)
-- **Route:** `/area-do-usuario/financeiro.astro`
-- **React Component:** `<FinanceiroAssociado client:load />`
-- **Features:** 
-  - List `Payments` where `user` matches current user ID.
-  - Form to register a new payment (inform month, amount) + File Upload for receipt.
+
+- **Route:** `/area-do-usuario/financeiro`
+- **Component:** `FinanceiroAssociado.tsx` (React island)
+- **SSR Handling:** Astro fetches `Payments` for the logged-in user and passes to the component.
 
 ### 2. Painel de Contabilidade (Admin)
-- **Route:** `/area-do-usuario/contabilidade.astro`
-- **React Component:** `<ContabilidadeAdmin client:load />`
-- **Auth Guard:** Component explicitly checks if `user.roles.includes('diretoria') || user.roles.includes('presidente')`. Renders "Access Denied" otherwise.
-- **Features:**
-  - View all `Accounting` records (Income vs Expense).
-  - Simple KPI cards (Total Income, Total Expense, Balance).
-  - Form to add new `Accounting` record (Requires Media upload for receipts).
+
+- **Route:** `/area-do-usuario/contabilidade`
+- **Component:** `ContabilidadeAdmin.tsx` (React island)
+- **SSR Handling:** Astro checks user roles on the server. If not admin, redirects or shows 403. Fetches `Accounting` records and passes to component.
 
 ### 3. Workflow de Filiação (Admin)
-- **Route:** `/area-do-usuario/filiacoes.astro`
-- **React Component:** `<GestaoFiliacoes client:load />`
-- **Auth Guard:** Same as Accounting.
-- **Features:**
-  - List `FiliationRequests` with status `pending`.
-  - Buttons to `Approve` or `Reject`.
-  - Action `Approve`: Updates request status to `approved`, and triggers a Payload endpoint (or manual API call sequence) to create a `User` record with role `associado`.
+
+- **Route:** `/area-do-usuario/filiacoes`
+- **Component:** `GestaoFiliacoes.tsx` (React island)
+- **SSR Handling:** Server-side role check. Fetches pending requests on the server.
 
 ## Data Layer (`api.ts` updates)
+
 Need new endpoints wrapping Payload CMS:
+
 - `fetchMyPayments()`
 - `createPayment(data, file?)`
 - `fetchAccountingRecords()`
@@ -45,4 +43,5 @@ Need new endpoints wrapping Payload CMS:
 - Optional `uploadMedia(file)` utility to get a Media ID before saving the record.
 
 ## Security
+
 - All admin endpoints in Payload must be protected by Access Control (already done in Sprint 1). The frontend only hides the UI, the backend enforces the security.

@@ -347,16 +347,16 @@ export async function deletePost(id: string): Promise<boolean> {
   }
 }
 
-export async function toggleStatus(id: string, status: 'draft' | 'published' | 'archived'): Promise<Post | null> {
+export async function toggleStatus(id: string, status: 'draft' | 'published' | 'archived', collection: string = 'posts'): Promise<any | null> {
   const token = getStoredToken();
   try {
-    const response = await fetch(`${PAYLOAD_URL}/api/posts/${id}`, {
+    const response = await fetch(`${PAYLOAD_URL}/api/${collection}/${id}`, {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
         Authorization: `JWT ${token}`,
       },
-      body: JSON.stringify({ tatus }),
+      body: JSON.stringify({ status }),
     });
     if (!response.ok) return null;
     return await response.json();
@@ -394,10 +394,160 @@ export async function fetchPostsByCategory(category: 'jurídico' | 'parlamentar'
   }
 }
 
-// Similar for News if needed later
-export async function fetchNewsAdmin(params: { limit?: number; page?: number } = {}): Promise<{ docs: Noticia[]; totalDocs: number }> {
-  // Implement as needed
-  return { docs: [], totalDocs: 0 };
+// Admin News
+export async function fetchNewsAdmin(params: { limit?: number; page?: number; status?: string } = {}): Promise<{ docs: Noticia[]; totalDocs: number; page: number }> {
+  const token = getStoredToken();
+  const q = new URLSearchParams({
+    limit: (params.limit || 10).toString(),
+    page: (params.page || 1).toString(),
+    depth: '2',
+    ...(params.status && { 'where[_status][equals]': params.status }),
+  }).toString();
+  try {
+    const response = await fetch(`${PAYLOAD_URL}/api/noticias?${q}`, {
+      headers: { Authorization: `JWT ${token}` },
+    });
+    return await response.json();
+  } catch {
+    return { docs: [], totalDocs: 0, page: 1 };
+  }
+}
+
+export interface CreateNewsData {
+  title: string;
+  summary: string;
+  content: string;
+}
+
+export async function createNews(data: CreateNewsData): Promise<Noticia | null> {
+  const token = getStoredToken();
+  try {
+    const payloadData = {
+      ...data,
+      _status: 'draft',
+      content: htmlToLexical(data.content),
+    };
+    const response = await fetch(`${PAYLOAD_URL}/api/noticias`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${token}`,
+      },
+      body: JSON.stringify(payloadData),
+    });
+    if (!response.ok) return null;
+    return await response.json();
+  } catch {
+    return null;
+  }
+}
+
+export async function updateNews(id: string, data: Partial<CreateNewsData>): Promise<Noticia | null> {
+  const token = getStoredToken();
+  try {
+    const response = await fetch(`${PAYLOAD_URL}/api/noticias/${id}`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${token}`,
+      },
+      body: JSON.stringify(data),
+    });
+    if (!response.ok) return null;
+    return await response.json();
+  } catch {
+    return null;
+  }
+}
+
+export async function deleteNews(id: string): Promise<boolean> {
+  const token = getStoredToken();
+  try {
+    const response = await fetch(`${PAYLOAD_URL}/api/noticias/${id}`, {
+      method: 'DELETE',
+      headers: { Authorization: `JWT ${token}` },
+    });
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+
+// Admin Events
+export interface Evento {
+  id: string;
+  title: string;
+  date: string;
+  time?: string;
+  location?: string;
+  description?: string;
+  createdAt?: string;
+}
+
+export async function fetchEventsAdmin(params: { limit?: number; page?: number } = {}): Promise<{ docs: Evento[]; totalDocs: number; page: number }> {
+  const token = getStoredToken();
+  const q = new URLSearchParams({
+    limit: (params.limit || 10).toString(),
+    page: (params.page || 1).toString(),
+    sort: '-date',
+  }).toString();
+  try {
+    const response = await fetch(`${PAYLOAD_URL}/api/events?${q}`, {
+      headers: { Authorization: `JWT ${token}` },
+    });
+    return await response.json();
+  } catch {
+    return { docs: [], totalDocs: 0, page: 1 };
+  }
+}
+
+export async function createEvent(data: Partial<Evento>): Promise<Evento | null> {
+  const token = getStoredToken();
+  try {
+    const response = await fetch(`${PAYLOAD_URL}/api/events`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${token}`,
+      },
+      body: JSON.stringify(data),
+    });
+    if (!response.ok) return null;
+    return await response.json();
+  } catch {
+    return null;
+  }
+}
+
+export async function updateEvent(id: string, data: Partial<Evento>): Promise<Evento | null> {
+  const token = getStoredToken();
+  try {
+    const response = await fetch(`${PAYLOAD_URL}/api/events/${id}`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `JWT ${token}`,
+      },
+      body: JSON.stringify(data),
+    });
+    if (!response.ok) return null;
+    return await response.json();
+  } catch {
+    return null;
+  }
+}
+
+export async function deleteEvent(id: string): Promise<boolean> {
+  const token = getStoredToken();
+  try {
+    const response = await fetch(`${PAYLOAD_URL}/api/events/${id}`, {
+      method: 'DELETE',
+      headers: { Authorization: `JWT ${token}` },
+    });
+    return response.ok;
+  } catch {
+    return false;
+  }
 }
 
 export interface LegalCase {
